@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en" data-preview>
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f8f4">
+<link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./studios.css"><title>Frequency · Conversation studio</title>
+</head><body data-studio="midnight">
+<header><div class="brand"><span class="frequency" aria-hidden="true"><b></b><b></b><b></b><b></b><b></b></span>Frequency</div><span class="powered">Voice by <a href="https://www.nuancelabs.ai/">Nuance Labs</a></span></header>
+<aside id="weekly" aria-label="Weekly broadcast">
+  <div><span class="eyebrow">This week <span class="week-dot">/</span> <time id="week-date"></time></span><strong id="week-title"></strong></div>
+  <button type="button" id="tune-week">Tune in ↗</button>
+</aside>
+<main>
+<section class="poster" aria-labelledby="title">
+  <div class="cover-frame" aria-hidden="true"><img id="cover" src="./tape.jpg" alt=""></div>
+  <div id="art"><div class="genre"><span class="airlight"></span><span id="genre">Midnight Caller · Case 1 of 3</span></div>
+  <div class="poster-copy"><h1 id="title">Tomorrow <br>on Tape.</h1><p id="description">A reel in the station archive carries tomorrow’s date. Its last line mentions a light in Studio B.</p></div><blockquote id="opening-quote" hidden></blockquote></div>
+  <div id="stage" hidden><video autoplay muted playsinline></video><audio autoplay></audio><div class="live-tag"><span class="airlight"></span><span id="air-status">Connecting</span></div><span id="stage-name"></span></div>
+</section>
+<section class="desk" aria-label="Conversation studio">
+  <div id="setup"><h2>In the studio</h2><p class="lede">Choose a show, then a host to talk with.</p>
+  <fieldset id="shows"><legend>Choose a show</legend></fieldset>
+  <div id="case-picker" hidden>
+    <label for="case-choice">Choose a case</label>
+    <select id="case-choice"><option value="">Automatic rotation</option></select>
+  </div>
+  <div id="author-link"><button id="edit-case" type="button" hidden>Edit this case</button><button type="button" id="write-case">Write a case</button></div>
+  <div id="format-box" hidden><label for="format" id="format-label"></label><select id="format"></select></div>
+  <button type="button" id="open-workbench" hidden></button>
+  <div id="return-box" hidden><label><input id="use-callback" type="checkbox"> Open with my saved question</label><p id="callback-preview"></p></div>
+  <fieldset id="choices"><legend>Choose your host</legend><div id="hosts"></div></fieldset></div>
+  <div id="live" hidden><p class="kicker">Your session</p><h2 id="live-title"></h2><p class="lede" id="live-detail"></p><a class="desk-link" href="#workbench">Go to show workspace ↓</a><div class="call-tools"><button id="cue" disabled></button><button id="ending" hidden disabled>Hear the ending</button><button id="mute" disabled>Mute mic</button></div></div>
+  <div class="controls"><button id="action" disabled>Enter studio <span aria-hidden="true">↗</span></button><small id="status" role="status">Studio preview · Live calls run in the Mac app.</small></div>
+</section>
+<section id="workbench" hidden aria-label="Show workspace"></section></main>
+<dialog id="host-preview" aria-labelledby="preview-name">
+  <div class="dialog-head"><div><small id="preview-show" class="eyebrow"></small><h2 id="preview-name"></h2></div><form method="dialog"><button aria-label="Close preview">×</button></form></div>
+  <blockquote id="preview-line"></blockquote>
+  <p>Opening preview · Live calls run in the Mac app.</p>
+</dialog>
+<dialog id="author"><form id="author-form">
+  <div class="dialog-head"><div><small class="eyebrow">Midnight Caller</small><h2>Write a case</h2></div><button type="button" id="close-author" aria-label="Close case editor">×</button></div>
+  <p>Your case is saved in this browser. Playtest it with either host.</p>
+  <label>Case title<input name="title" required maxlength="60"></label>
+  <label>Opening scene<textarea name="description" required maxlength="400"></textarea></label>
+  <label>First clue<input name="one" required maxlength="280"></label>
+  <label>Second clue<input name="two" required maxlength="280"></label>
+  <label>Third clue<input name="three" required maxlength="280"></label>
+  <label>Ending<textarea name="ending" required maxlength="650"></textarea></label>
+  <label>Sound clue<select name="sound"><option value="tape">Tape splice</option><option value="bell">Harbor bell</option><option value="cup">Teacup clinks</option></select></label>
+  <button class="primary" type="submit">Save and select case</button><small id="author-msg" role="status"></small>
+</form></dialog>
+<script type="module" src="./app.js"></script></body></html>
