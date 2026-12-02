@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en" data-preview>
+<html lang="en" data-api-origin="https://frequency-calls-416094379647.us-central1.run.app">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#f9f8f4">
 <link rel="icon" href="data:,"><link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./studios.css"><title>Frequency · Conversation studio</title>
@@ -27,15 +27,16 @@
   <div id="format-box" hidden><label for="format" id="format-label"></label><select id="format"></select></div>
   <button type="button" id="open-workbench" hidden></button>
   <div id="return-box" hidden><label><input id="use-callback" type="checkbox"> Open with my saved question</label><p id="callback-preview"></p></div>
+  <button type="button" id="sample-opening" class="desk-link" hidden>Preview the opening</button>
   <fieldset id="choices"><legend>Choose your host</legend><div id="hosts"></div></fieldset></div>
   <div id="live" hidden><p class="kicker">Your session</p><h2 id="live-title"></h2><p class="lede" id="live-detail"></p><a class="desk-link" href="#workbench">Go to show workspace ↓</a><div class="call-tools"><button id="cue" disabled></button><button id="ending" hidden disabled>Hear the ending</button><button id="mute" disabled>Mute mic</button></div></div>
-  <div class="controls"><button id="action" disabled>Enter studio <span aria-hidden="true">↗</span></button><small id="status" role="status">Studio preview · Live calls run in the Mac app.</small></div>
+  <div class="controls"><button id="action" disabled>Enter studio <span aria-hidden="true">↗</span></button><small id="status" role="status">Microphone on call · Camera off</small></div>
 </section>
 <section id="workbench" hidden aria-label="Show workspace"></section></main>
 <dialog id="host-preview" aria-labelledby="preview-name">
   <div class="dialog-head"><div><small id="preview-show" class="eyebrow"></small><h2 id="preview-name"></h2></div><form method="dialog"><button aria-label="Close preview">×</button></form></div>
   <blockquote id="preview-line"></blockquote>
-  <p>Opening preview · Live calls run in the Mac app.</p>
+  <p>Opening preview</p>
 </dialog>
 <dialog id="author"><form id="author-form">
   <div class="dialog-head"><div><small class="eyebrow">Midnight Caller</small><h2>Write a case</h2></div><button type="button" id="close-author" aria-label="Close case editor">×</button></div>

@@ -1,3 +1,4 @@
+const apiOrigin = document.documentElement.dataset.apiOrigin || "";
 const preview = document.documentElement.hasAttribute("data-preview");
 const createNuanceConversation = preview ? null : (await import("./nuance-sdk.js")).createNuanceConversation;
 
@@ -278,9 +279,10 @@ async function start() {
   const headers = { "X-Show": showId };
   if (mystery) headers["X-Case"] = mystery.authored ? "authored" : mystery.id;
   const call = createNuanceConversation({
+    maxSessionSeconds: apiOrigin ? 120 : undefined,
     mediaDevices: { cameraEnabled: false },
     token: async () => {
-      const response = await fetch("/api/session/" + id, {
+      const response = await fetch(apiOrigin + "/api/session/" + id, {
         method: "POST", headers: {...headers,"Content-Type":"application/json"}, body:JSON.stringify(settings)
       });
       if (!response.ok) throw new Error(await response.text());
@@ -363,22 +365,28 @@ async function start() {
     await call.connect();
   } catch (error) {
     if (current !== call) return;
-    const message = /permission|denied|NotAllowed/i.test(error.name + " " + error.message)
+    const serviceMessages = {
+      credits_spent: "Today’s studio call credits have been used. Please come back after the daily reset.",
+      concurrency_limit: "Both hosts share one line. Another caller is on air. Try again in a moment.",
+      start_limit: "The studio has reached its hourly session limit. Please try again later."
+    };
+    const message = serviceMessages[error.code] || (/permission|denied|NotAllowed/i.test(error.name + " " + error.message)
       ? "Allow microphone access in your browser, then start the show again."
-      : "Could not start the call. " + (error.message || "Please try again.");
+      : "Could not start the call. " + (error.message || "Please try again."));
     try { await call.disconnect(); } finally { reset(call, message); }
   }
 }
 
-action.addEventListener("click", () => {
-  if (!preview) return current ? stop(current) : start();
+function openSample() {
   const {show, id, name} = selection();
   const scene = show.cases ? selectedCase() : null;
   $("#preview-show").textContent = scene?.title || show.title;
   $("#preview-name").textContent = name;
   $("#preview-line").textContent = show.hosts[id].lead + " " + (scene ? scene.description : openingQuestion());
   $("#host-preview").showModal();
-});
+}
+$("#sample-opening").addEventListener("click", openSample);
+action.addEventListener("click", () => preview ? openSample() : current ? stop(current) : start());
 cue.addEventListener("click", () => sendCue(cue, selection().show.cuePrompt));
 $("#ending").addEventListener("click", () => sendCue($("#ending"), "The caller wants the solution now. Reveal the assigned case's ending and sign off in character."));
 
@@ -420,6 +428,8 @@ try {
   const response = await fetch("./shows.json");
   if (!response.ok) throw new Error();
   catalog = await response.json();
+  $("#sample-opening").hidden = !apiOrigin;
+  if (apiOrigin) status.textContent = "Microphone on call · Camera off · Up to 2 minutes";
   if (preview) status.textContent = "Studio preview · Live calls run in the Mac app.";
   buildOptions();
   describeWeek();

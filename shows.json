@@ -10,6 +10,7 @@
     "color": "#ffc28c",
     "description": "A reel in the station archive carries tomorrow’s date. Its last line mentions a light in Studio B.",
     "cue": "Ask for a clue",
+    "cuePrompt": "Offer one concrete clue the caller has not heard. Leave them room to make a deduction.",
     "cases": [
       {
         "id": "tape",
@@ -62,6 +63,7 @@
     "color": "#d7d3ff",
     "description": "You have an idea. Your host has one tough question. Try the pitch, hear what landed, then take it again.",
     "cue": "Challenge my pitch",
+    "cuePrompt": "Ask one pointed question about the user's idea or audience. If they haven't pitched yet, give them a fun premise.",
     "hosts": {
       "sam": {
         "lead": "Sam here. You’ve got the floor.",
@@ -92,6 +94,7 @@
     "color": "#e6ef9b",
     "description": "Pick a song that takes you somewhere. Your host interviews you about the memory behind it.",
     "cue": "Go one layer deeper",
+    "cuePrompt": "Ask one fresh sensory question about something the guest actually mentioned. If they haven't named a song, invite a memory instead.",
     "hosts": {
       "sam": {
         "lead": "Sam here, flipping the record over.",
@@ -122,6 +125,7 @@
     "color": "#b5ddd2",
     "description": "Bring a question, a half-formed idea, or whatever’s on your mind. The next turn is yours.",
     "cue": "Give me a prompt",
+    "cuePrompt": "Give the user a surprising, easy conversation starter, connected to something they mentioned if possible.",
     "hosts": {
       "sam": {
         "lead": "Sam here. The line’s yours.",
@@ -152,6 +156,7 @@
     "color": "#ded6c7",
     "description": "Bring one moment that unsettled you. Examine what happened, what you made of it, and what you can choose to do now.",
     "cue": "Question my judgment",
+    "cuePrompt": "Pick one judgment the caller actually expressed and ask one precise question that tests it. If you have no example yet, invite them to describe a specific moment.",
     "hosts": {
       "sam": {
         "lead": "Sam here. Let’s look closely at one moment.",
